@@ -61,7 +61,7 @@ public class TransferPage {
         return $("[data-test-id='amount'] input").is(Condition.visible);
     }
 
-    
+
     private String collectErrors() {
         List<String> errors = $$("[data-test-id='error-notification'], .input__sub").texts();
         return errors.isEmpty()
