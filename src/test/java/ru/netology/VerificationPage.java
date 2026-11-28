@@ -47,7 +47,7 @@ public class VerificationPage {
     private SelenideElement continueButton() {
         return $$("button").findBy(exactText("Продолжить"));
     }
-    
+
     private void setValueViaJs(SelenideElement field, String value) {
         Selenide.executeJavaScript(
                 "const el = arguments[0];" +
