@@ -1,6 +1,6 @@
 name: Java CI with Gradle
 
-on: [push, pull_request]
+on: [ push, pull_request ]
 
 jobs:
   build:
@@ -29,3 +29,10 @@ jobs:
         # в headless режиме -Dselenide.headless=true, параметр --info должен остаться
         run: ./gradlew test --info -Dselenide.headless=true
 
+      - name: Upload test reports
+    # Загружаем отчёты даже если тесты упали — иначе при падении артефактов не будет
+    if: always()
+    uses: actions/upload-artifact@v4
+    with:
+      name: test-reports
+      path: build/reports/tests/
